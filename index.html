@@ -6,54 +6,30 @@
 <title>Geladinhos dos Josés</title>
 <link rel="icon" type="image/jpeg" href="FotoDePerfil.jpg">
 
-<!-- Open Graph / WhatsApp Preview -->
-<meta property="og:title" content="Geladinhos dos Josés">
-<meta property="og:description" content="Geladinhos artesanais feitos com muito carinho e sabor incomparável! Faça já sua encomenda.">
-<meta property="og:image" content="FotoDePerfil.jpg">
-<meta property="og:type" content="website">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-  * {
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100%;
-    background-color: #001A5E;
-    color: #FFFFFF;
     font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
   }
 
-  /* Fixed Background Image that covers 100% viewport cleanly without repeating or glitching */
-  .bg-image {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: url('Geladinhos dos José no Gelo.png') no-repeat center center;
+  /* Imagem de fundo real */
+  body {
+    background: url('Geladinhos dos José no Gelo.png') no-repeat center center fixed;
     background-size: cover;
-    z-index: -2;
-  }
-
-  /* Dark Blue Overlay */
-  .bg-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(180deg, rgba(0, 25, 80, 0.5) 0%, rgba(0, 12, 45, 0.7) 100%);
-    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: brightness(0.9);
   }
 
   .page-container {
@@ -63,11 +39,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 36px 20px 48px;
-    min-height: 100vh;
+    padding: 36px 20px;
+    position: relative;
+    z-index: 2;
   }
 
-  /* Profile Avatar */
   .avatar-container {
     width: 96px;
     height: 96px;
@@ -75,9 +51,8 @@
     overflow: hidden;
     margin-bottom: 14px;
     border: 3px solid #FFD000;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     background: #FFFFFF;
-    flex-shrink: 0;
   }
 
   .avatar-container img {
@@ -87,19 +62,17 @@
     display: block;
   }
 
-  /* Profile Name / Title */
   h1 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 800;
     color: #FFFFFF;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     text-align: center;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   }
 
-  /* Bio / Subtitle */
   .bio {
-    font-size: 13.5px;
+    font-size: 14px;
     color: #F0F6FF;
     text-align: center;
     line-height: 1.5;
@@ -107,10 +80,9 @@
     max-width: 340px;
     white-space: pre-line;
     font-weight: 600;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
   }
 
-  /* Section Header */
   .section-divider {
     font-size: 11px;
     font-weight: 800;
@@ -121,10 +93,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
   }
 
-  /* Links List Layout */
   .links-list {
     width: 100%;
     display: flex;
@@ -141,31 +112,14 @@
     text-decoration: none;
     font-weight: 700;
     font-size: 15px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     transition: transform 0.15s ease;
   }
 
-  .link-card:active {
-    transform: scale(0.98);
-  }
+  .whatsapp-card { background: #FFD000; color: #002B80; }
+  .instagram-card { background: #FFFFFF; color: #002B80; }
 
-  /* Yellow Primary CTA Card */
-  .link-card.whatsapp-card {
-    background: #FFD000;
-    color: #002B80;
-  }
-
-  /* White Card */
-  .link-card.instagram-card {
-    background: #FFFFFF;
-    color: #002B80;
-  }
-
-  .card-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .card-left { display: flex; align-items: center; gap: 12px; }
 
   .card-icon {
     width: 26px;
@@ -177,75 +131,46 @@
     border-radius: 50%;
   }
 
-  .whatsapp-card .card-icon {
-    background: #25D366;
-    color: #FFFFFF;
-  }
-
+  .whatsapp-card .card-icon { background: #25D366; color: #FFFFFF; }
   .instagram-card .card-icon {
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
     color: #FFFFFF;
     border-radius: 8px;
   }
 
-  .card-title {
-    margin: 0;
-    font-size: 14.5px;
-    font-weight: 700;
-  }
-
-  /* Three dots menu on the right */
-  .card-menu {
-    font-size: 16px;
-    font-weight: 700;
-    opacity: 0.6;
-    letter-spacing: 2px;
-  }
+  .card-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+  .card-menu { font-size: 16px; font-weight: 700; opacity: 0.6; }
 </style>
 </head>
 <body>
 
-<div class="bg-image"></div>
-<div class="bg-overlay"></div>
-
 <div class="page-container">
-
-  <!-- Avatar -->
   <div class="avatar-container">
     <img src="FotoDePerfil.jpg" alt="Geladinhos dos Josés">
   </div>
 
-  <!-- Name -->
-  <h1>Geladinhos dos Josés 🍦</h1>
+  <h1>Geladinhos dos Josés</h1>
 
-  <!-- Bio -->
   <p class="bio">Múltiplos sabores para você!
 ✨ Seu evento mais gostoso e refrescante!
 Fazemos entregas na região (consulta taxa)
 ⬇️ Peça já o seu</p>
 
-  <!-- Section Header -->
   <div class="section-divider">
     <span>✨</span> CONTATOS <span>✨</span>
   </div>
 
-  <!-- Links List -->
   <div class="links-list">
-
-    <!-- WhatsApp -->
     <a href="https://wa.me/5577981484082?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20uma%20encomenda%20dos%20Geladinhos%20dos%20Jos%C3%A9s." class="link-card whatsapp-card" target="_blank" rel="noopener">
       <div class="card-left">
         <div class="card-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </div>
         <p class="card-title">WhatsApp / Encomendas</p>
       </div>
       <div class="card-menu">⋮</div>
     </a>
 
-    <!-- Instagram -->
     <a href="https://www.instagram.com/geladinhosdosjoses?lqvp=ZDNlZDc0MzIxNw==" class="link-card instagram-card" target="_blank" rel="noopener">
       <div class="card-left">
         <div class="card-icon">
@@ -255,9 +180,7 @@ Fazemos entregas na região (consulta taxa)
       </div>
       <div class="card-menu">⋮</div>
     </a>
-
   </div>
-
 </div>
 
 </body>
